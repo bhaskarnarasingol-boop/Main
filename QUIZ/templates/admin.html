@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>Admin Dashboard</h2>
+    <p>Total questions: {{ question_count }}</p>
+    <p>Registered users: {{ user_count }}</p>
+
+    <button type="button" id="show-time-form-btn" class="button">Set a Time</button>
+
+    <form id="quiz-time-form" method="post" action="{{ url_for('set_quiz_time') }}" class="inline-form" style="display: none; margin-top: 12px;">
+      <label for="minutes">Set quiz time (minutes)</label>
+      <input type="number" id="minutes" name="minutes" min="1" max="60" value="{{ quiz_time_minutes }}" required>
+      <button type="submit">Save Time</button>
+    </form>
+
+    <h3>Recent Results</h3>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const button = document.getElementById('show-time-form-btn');
+        const form = document.getElementById('quiz-time-form');
+        if (button && form) {
+          button.addEventListener('click', function () {
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+          });
+        }
+      });
+    </script>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Score</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for result in latest_results %}
+          <tr>
+            <td>{{ result.username }}</td>
+            <td>{{ result.score }}/{{ result.total }}</td>
+            <td>{{ result.taken_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a class="button" href="{{ url_for('admin_questions') }}">Manage Questions</a>
+  </div>
+{% endblock %}

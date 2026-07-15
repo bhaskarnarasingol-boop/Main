@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    {% if role == 'admin' %}
+      <h2>Admin Dashboard</h2>
+      <p>Total questions: {{ question_count }}</p>
+      <p>Registered users: {{ user_count }}</p>
+      <h3>Recent Results</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for result in latest_results %}
+            <tr>
+              <td>{{ result.username }}</td>
+              <td>{{ result.score }}/{{ result.total }}</td>
+              <td>{{ result.taken_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a class="button" href="{{ url_for('admin_questions') }}">Manage Questions</a>
+    {% else %}
+      <h2>Welcome, {{ username }}</h2>
+      {% if last_result %}
+        <p>Your last quiz score: <strong>{{ last_result.score }}/{{ last_result.total }}</strong></p>
+        <p>Taken at: {{ last_result.taken_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+      {% else %}
+        <p>No quiz results yet. Take the quiz to see your score.</p>
+      {% endif %}
+      <a class="button" href="{{ url_for('quiz') }}">Start Quiz</a>
+    {% endif %}
+  </div>
+{% endblock %}

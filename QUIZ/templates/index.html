@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>Welcome, {{ username }}</h2>
+    {% if last_result %}
+      <p>Your last quiz score: <strong>{{ last_result.score }}/{{ last_result.total }}</strong></p>
+      <p>Taken at: {{ last_result.taken_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    {% else %}
+      <p>No quiz results yet. Take the quiz to see your score.</p>
+    {% endif %}
+    <a class="button" href="{{ url_for('quiz') }}">Start Quiz</a>
+  </div>
+{% endblock %}

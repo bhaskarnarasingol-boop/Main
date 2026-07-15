@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>Manage Questions</h2>
+    <a class="button" href="{{ url_for('add_question') }}">Add Question</a>
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Answer</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for question in questions %}
+          {% set qid = question._id if question._id is defined else question.id %}
+          <tr>
+            <td>{{ question.text }}</td>
+            <td>{{ question.answer }}</td>
+            <td>
+              <a class="button" href="{{ url_for('edit_question', question_id=qid) }}">Edit</a>
+              <form method="post" action="{{ url_for('delete_question', question_id=qid) }}" class="inline-form">
+                <button type="submit" onclick="return confirm('Delete this question?');">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

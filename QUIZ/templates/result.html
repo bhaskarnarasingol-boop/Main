@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>Quiz Result</h2>
+    <p>Your score: <strong>{{ score }}/{{ total }}</strong></p>
+    <div class="answers">
+      {% for item in answers %}
+        <div class="answer-row">
+          <p>{{ loop.index }}. {{ item.question }}</p>
+          <p>Selected: <strong>{{ item.selected }}</strong></p>
+          <p>Correct: <strong>{{ item.correct }}</strong></p>
+          <p>Status: {% if item.is_correct %}✅ Correct{% else %}❌ Incorrect{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+{% endblock %}

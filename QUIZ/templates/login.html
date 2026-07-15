@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>Login / Register</h2>
+    <form method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <div class="radio-group">
+        <label><input type="radio" name="login_role" value="user" checked> User</label>
+        <label><input type="radio" name="login_role" value="admin"> Admin</label>
+      </div>
+      <div class="actions">
+        <button type="submit" name="action" value="login">Login</button>
+        <button type="submit" name="action" value="register">Register</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

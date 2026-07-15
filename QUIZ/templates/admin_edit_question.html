@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="box">
+    <h2>{{ action }} Question</h2>
+    <form method="post">
+      <label for="text">Question Text</label>
+      <textarea id="text" name="text" required>{{ question.text if question else '' }}</textarea>
+
+      {% set option_values = options if options is defined else [] %}
+      {% for i in range(1, 5) %}
+        {% set option_value = option_values[i-1] if option_values and option_values|length > i-1 else '' %}
+        <label for="option{{ i }}">Option {{ i }}</label>
+        <input type="text" id="option{{ i }}" name="option{{ i }}" required value="{{ option_value }}">
+      {% endfor %}
+
+      <label for="answer">Correct Answer</label>
+      <input type="text" id="answer" name="answer" required value="{{ question.answer if question else '' }}">
+      <button type="submit">{{ action }} Question</button>
+    </form>
+  </div>
+{% endblock %}
